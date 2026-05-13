@@ -34,7 +34,6 @@ class TestCreateOrder:
 
     def test_create_order_with_minimal_data_returns_201_and_track(self):
         order_page = OrderPage()
-        date = datetime.date.today().strftime("%Y-%m-%d")
 
         payload = OrderDict.BASE_ORDER_PAYLOAD.copy()
 

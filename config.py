@@ -8,11 +8,7 @@ COURIER_ENDPOINTS = {
     'delete': '/api/v1/courier/'
 }
 
-# Эндпоинты для заказов
+
 ORDER_ENDPOINTS = {
-    'create': '/api/v1/orders',
-    'get_list': '/api/v1/orders',
-    'get_by_track': '/api/v1/orders/track',
-    'accept': '/api/v1/orders/accept/',
-    'finish': '/api/v1/orders/finish/'
+    'create': '/api/v1/orders'
 }
