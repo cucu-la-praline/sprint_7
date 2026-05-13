@@ -1,13 +1,14 @@
 import allure
 
 from api_pages.base_page import ApiBase
+from config import ORDER_ENDPOINTS
 
 
 class OrderPage(ApiBase):
 
     def __init__(self):
         super().__init__()
-        self.end_create_order = '/api/v1/orders'
+        self.end_create_order = ORDER_ENDPOINTS['create']
 
     @allure.step('Создание заказа')
     def create_order(self, payload: dict):

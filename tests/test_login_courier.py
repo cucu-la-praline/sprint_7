@@ -1,18 +1,18 @@
 from api_pages.courier_page import CourierPage
+from response_message import ErrorsMessages
 
 
 class TestLoginCourier:
 
-    def test_login_courier_with_valide_data_returns_200_and_id(self):
-        courier = CourierPage()
+    def test_login_courier_with_valide_data_returns_200_and_id(self, courier_with_payload):
+        courier, payload = courier_with_payload
 
-        courier.register_courier()
-        r = courier.login_courier()
+        r = courier.login_courier(payload)
         assert r.status_code == 200
         assert 'id' in r.json()
 
-    def test_login_courier_without_login_returns_400_and_error(self):
-        courier = CourierPage()
+    def test_login_courier_without_login_returns_400_and_error(self, delete_courier):
+        courier, payload = delete_courier
 
         payload = {
             "password": courier.courier_dict.password
@@ -20,10 +20,10 @@ class TestLoginCourier:
 
         r = courier.login_courier(payload)
         assert r.status_code == 400
-        assert r.json() == {'code': 400, 'message': 'Недостаточно данных для входа'}
+        assert r.r.text == ErrorsMessages.LOGIN_NOT_ENOUGH_DATA
 
-    def test_login_courier_without_password_returns_400_and_error(self):
-        courier = CourierPage()
+    def test_login_courier_without_password_returns_400_and_error(self, delete_courier):
+        courier, payload = delete_courier
 
         courier.register_courier()
         payload = {
@@ -32,10 +32,10 @@ class TestLoginCourier:
 
         r = courier.login_courier(payload)
         assert r.status_code == 400
-        assert r.json() == {'code': 400, 'message': 'Недостаточно данных для входа'}
+        assert r.text == ErrorsMessages.LOGIN_NOT_ENOUGH_DATA
 
-    def test_login_courier_with_wrong_login_returns_404_and_error(self):
-        courier = CourierPage()
+    def test_login_courier_with_wrong_login_returns_404_and_error(self, delete_courier):
+        courier, payload = delete_courier
 
         courier.register_courier()
         payload = {
@@ -45,10 +45,10 @@ class TestLoginCourier:
 
         r = courier.login_courier(payload)
         assert r.status_code == 404
-        assert r.json() == {'code': 404, 'message': 'Учетная запись не найдена'}
+        assert r.text == ErrorsMessages.LOGIN_NOT_FOUND
 
-    def test_login_courier_with_wrong_password_returns_404_and_error(self):
-        courier = CourierPage()
+    def test_login_courier_with_wrong_password_returns_404_and_error(self, delete_courier):
+        courier, payload = delete_courier
 
         courier.register_courier()
         payload = {
@@ -58,7 +58,7 @@ class TestLoginCourier:
 
         r = courier.login_courier(payload)
         assert r.status_code == 404
-        assert r.json() == {'code': 404, 'message': 'Учетная запись не найдена'}
+        assert r.text == ErrorsMessages.LOGIN_NOT_FOUND
 
     def test_login_courier_with_nonexistent_user_returns_404_and_error(self):
         courier = CourierPage()
@@ -70,5 +70,5 @@ class TestLoginCourier:
 
         r = courier.login_courier(payload)
         assert r.status_code == 404
-        assert r.json() == {'code': 404, 'message': 'Учетная запись не найдена'}
+        assert r.text == ErrorsMessages.LOGIN_NOT_FOUND
         

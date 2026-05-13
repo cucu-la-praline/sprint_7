@@ -3,6 +3,7 @@ import string
 import allure
 
 from api_pages.base_page import ApiBase
+from config import COURIER_ENDPOINTS
 from dict.courier_dict import CourierDict
 
 
@@ -12,8 +13,9 @@ class CourierPage(ApiBase):
         super().__init__()
         self.courier_dict = CourierDict()
         self.courier_id = None
-        self.end_create_courier = '/api/v1/courier'
-        self.end_login_courier = '/api/v1/courier/login'
+        self.end_create_courier = COURIER_ENDPOINTS['create']
+        self.end_login_courier = COURIER_ENDPOINTS['login']
+        self.end_delete_courier = COURIER_ENDPOINTS['delete']
 
     @staticmethod
     def generate_random_string(length):

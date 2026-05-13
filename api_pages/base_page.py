@@ -1,10 +1,11 @@
 import requests
+from config import BASE_URL
 
 
 class ApiBase:
 
     def __init__(self):
-        self.base_url = 'https://qa-scooter.education-services.ru'
+        self.base_url = BASE_URL
 
     def req_get(self, endpoint, params=None):
         url = f"{self.base_url}{endpoint}"
